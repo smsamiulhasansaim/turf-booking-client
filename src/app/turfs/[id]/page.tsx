@@ -97,10 +97,10 @@ export default function TurfDetailPage() {
       <div className="detail">
         <div>
           <div className="detail-media">
-            {img ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={img} alt={turf.name} /> : <span aria-hidden>⚽</span>}
+            {img ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={img} alt={turf.name} /> : <span className="turf-media-fallback" aria-hidden="true"><span className="fallback-circle" /></span>}
           </div>
           <h1 style={{ marginTop: 18 }}>{turf.name}</h1>
-          <p className="muted">📍 {[turf.address, turf.city].filter(Boolean).join(", ") || "Location not set"}</p>
+          <p className="muted location">{[turf.address, turf.city].filter(Boolean).join(", ") || "Location not set"}</p>
           {turf.surface && <p className="tags"><span className="tag">{turf.surface}</span></p>}
           {turf.description && <p>{turf.description}</p>}
           <div className="panel">

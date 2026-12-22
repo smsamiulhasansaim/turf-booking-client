@@ -17,7 +17,7 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden>⚽</span> {process.env.NEXT_PUBLIC_APP_NAME || "Turf Booking"}
+          <span className="brand-mark" aria-hidden="true">TB</span><span className="brand-text">{process.env.NEXT_PUBLIC_APP_NAME || "Turf Booking"}<small>Play more. Wait less.</small></span>
         </Link>
         <button className="menu-btn" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
         <nav className={`nav ${open ? "nav-open" : ""}`}>

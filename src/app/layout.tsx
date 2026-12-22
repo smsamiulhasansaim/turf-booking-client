@@ -21,8 +21,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <footer className="footer">
             <div className="container footer-inner">
-              <span>⚽ {process.env.NEXT_PUBLIC_APP_NAME || "Turf Booking"}</span>
-              <span>Find a turf · Pick a slot · Play</span>
+              <div><strong>{process.env.NEXT_PUBLIC_APP_NAME || "Turf Booking"}</strong><p>Find a turf · Pick a slot · Play</p></div>
+              <nav className="footer-nav" aria-label="Footer">
+                <a href="/turfs">Find a Turf</a><a href="/login">Login</a><a href="/register">Register</a>
+              </nav>
+              <span>Built for players, owners &amp; admins.</span>
             </div>
           </footer>
         </AuthProvider>
