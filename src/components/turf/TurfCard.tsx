@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { money } from "@/lib/format";
+import { idOf, turfPrice, type Turf } from "@/lib/types";
+
+export default function TurfCard({ turf }: { turf: Turf }) {
+  const img = turf.images?.[0] || turf.image;
+  return (
+    <article className="card turf-card">
+      <Link href={`/turfs/${idOf(turf)}`} className="turf-media" aria-label={`View ${turf.name}`}>
+        {img ? (
+          // Plain <img>: turf image hosts are backend-defined and unknown ahead of time.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={img} alt={turf.name} loading="lazy" />
+        ) : (
+          <span className="turf-media-fallback" aria-hidden>⚽</span>
+        )}
+        {turf.isActive === false && <span className="rating">Inactive</span>}
+      </Link>
+      <div className="card-body">
+        <h3><Link href={`/turfs/${idOf(turf)}`}>{turf.name}</Link></h3>
+        <p className="muted">📍 {[turf.address, turf.city].filter(Boolean).join(", ") || "Location not set"}</p>
+        {turf.surface && <p className="tags"><span className="tag">{turf.surface}</span></p>}
+        <div className="card-foot">
+          <span className="price">{money(turfPrice(turf))}<small>/hour</small></span>
+          <Link className="btn btn-primary btn-sm" href={`/turfs/${idOf(turf)}`}>Book now</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
