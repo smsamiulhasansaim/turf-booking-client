@@ -1,5 +1,22 @@
 # Turf Booking — Frontend (Next.js)
 
+## Live demo
+
+- **Client:** https://turf-booking-client-rose.vercel.app
+- **Server API:** https://turf-booking-server-7hlm.onrender.com/api  (health: https://turf-booking-server-7hlm.onrender.com/api/health)
+- **Client repo:** https://github.com/smsamiulhasansaim/turf-booking-client
+- **Server repo:** https://github.com/smsamiulhasansaim/turf-booking-server
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@turfbooking.demo | Admin@12345 |
+| Owner | owner@turfbooking.demo | Owner@12345 |
+| Player | player@turfbooking.demo | Player@12345 |
+
+Demo data (6 turfs) is seeded with `npm run seed` on the server
+(idempotent; creates/promotes the demo admin, owner and player).
+
+
 Next.js (App Router, TypeScript) client for the turf-booking platform in
 `../server`: players search turfs and book/pay for slots, owners manage their
 turfs and bookings, admins oversee users, turfs and bookings. No mock data —
