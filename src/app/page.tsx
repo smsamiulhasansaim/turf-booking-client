@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TurfExplorer from "@/components/turf/TurfExplorer";
+import TurfScene from "@/components/three/TurfSceneClient";
 
 const steps = [
   ["01", "Find your ground", "Compare turfs by city, surface and hourly price."],
@@ -30,7 +31,7 @@ export default function HomePage() {
             <span><strong>3</strong> roles, one platform</span>
           </div>
         </div>
-        <div className="hero-pitch" aria-hidden="true"><span className="pitch-circle" /><span className="pitch-box" /><span className="pitch-ball" /></div>
+        <div className="hero-3d"><TurfScene /><span className="hero-3d-badge">Live 3D · move your mouse</span></div>
       </section>
       <div className="marquee" aria-hidden="true"><div className="marquee-track"><span>Dhaka</span><span>Chattogram</span><span>Rangpur</span><span>Khulna</span><span>Sylhet</span><span>Live slots</span><span>Instant booking</span><span>Dhaka</span><span>Chattogram</span><span>Rangpur</span><span>Khulna</span><span>Sylhet</span><span>Live slots</span><span>Instant booking</span></div></div>
 
