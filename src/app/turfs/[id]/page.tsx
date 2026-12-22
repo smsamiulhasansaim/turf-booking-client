@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, errMsg, unwrap } from "@/lib/api";
 import { fmtDate, money, todayISO } from "@/lib/format";
 import { idOf, turfPrice, type BookedSlot, type Booking, type Turf } from "@/lib/types";
+import { turfPhoto } from "@/lib/turfPhotos";
 import { useAuth } from "@/context/AuthContext";
 import { Empty, ErrorBox, Loading } from "@/components/ui/States";
 
@@ -88,7 +89,7 @@ export default function TurfDetailPage() {
   if (error) return <ErrorBox message={error} onRetry={loadTurf} />;
   if (!turf) return <Empty title="Turf not found" action={<Link className="btn btn-primary" href="/turfs">Browse turfs</Link>} />;
 
-  const img = turf.images?.[0] || turf.image;
+  const img = turfPhoto(turf);
   const time = (d: Date) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
   return (
@@ -97,7 +98,8 @@ export default function TurfDetailPage() {
       <div className="detail">
         <div>
           <div className="detail-media">
-            {img ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={img} alt={turf.name} /> : <span className="turf-media-fallback" aria-hidden="true"><span className="fallback-circle" /></span>}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img} alt={`${turf.name} turf`} />
           </div>
           <h1 style={{ marginTop: 18 }}>{turf.name}</h1>
           <p className="muted location">{[turf.address, turf.city].filter(Boolean).join(", ") || "Location not set"}</p>

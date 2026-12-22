@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TurfExplorer from "@/components/turf/TurfExplorer";
 import TurfScene from "@/components/three/TurfSceneClient";
+import { HERO_PHOTO } from "@/lib/turfPhotos";
 
 const steps = [
   ["01", "Find your ground", "Compare turfs by city, surface and hourly price."],
@@ -17,6 +18,10 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
+        {/* Real floodlit turf photo behind the copy + 3D pitch */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-photo" src={HERO_PHOTO} alt="" aria-hidden="true" />
+        <span className="hero-photo-shade" aria-hidden="true" />
         <div className="hero-copy">
           <span className="eyebrow">Football · Futsal · Cricket turfs</span>
           <h1>Your next match,<br />booked in minutes.</h1>

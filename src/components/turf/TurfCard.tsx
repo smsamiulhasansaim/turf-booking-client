@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { money } from "@/lib/format";
 import { idOf, turfPrice, type Turf } from "@/lib/types";
+import { turfPhoto } from "@/lib/turfPhotos";
 
 export default function TurfCard({ turf }: { turf: Turf }) {
-  const img = turf.images?.[0] || turf.image;
+  const img = turfPhoto(turf);
   return (
     <article className="card turf-card">
       <Link href={`/turfs/${idOf(turf)}`} className="turf-media" aria-label={`View ${turf.name}`}>
-        {img ? (
-          // Plain <img>: turf image hosts are backend-defined and unknown ahead of time.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={turf.name} loading="lazy" />
-        ) : (
-          <span className="turf-media-fallback" aria-hidden="true"><span className="fallback-circle" /></span>
-        )}
+        {/* Plain <img>: turf image hosts are backend-defined and unknown ahead of time. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt={`${turf.name} turf`} loading="lazy" />
+        <span className="turf-media-shade" aria-hidden="true" />
+        {turf.city && <span className="turf-media-city">{turf.city}</span>}
         {turf.isActive === false && <span className="rating">Inactive</span>}
       </Link>
       <div className="card-body">
