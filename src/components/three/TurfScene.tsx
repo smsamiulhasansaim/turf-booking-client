@@ -29,7 +29,7 @@ export default function TurfScene() {
     const el = ref.current; if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x052e16, 14, 30);
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100); camera.position.set(0, 6.4, 11.5);
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100); camera.position.set(0, 7.2, 13.5);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap; el.appendChild(renderer.domElement);
@@ -103,7 +103,7 @@ export default function TurfScene() {
       ball.rotation.z -= 0.045; ball.rotation.x += 0.02;
       ring.position.copy(ball.position); ring.rotation.z = t * 1.4;
       particles.rotation.y = t * 0.03;
-      camera.position.x = mx * 1.4; camera.position.y = 6.4 - my * 0.9; camera.lookAt(0, 0.4, 0);
+      camera.position.x = mx * 1.4; camera.position.y = 7.2 - my * 0.9; camera.lookAt(0, 0.4, 0);
       renderer.render(scene, camera);
       if (reduced) cancelAnimationFrame(raf);
     };
